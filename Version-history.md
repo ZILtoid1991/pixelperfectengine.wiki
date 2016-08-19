@@ -1,0 +1,82 @@
+###ver: 0.1
+
+Initial version
+
+###ver: 0.9.0
+
+First really useable version
+
+THIS VERSION OF THE ENGINE IS INCOMPATIBLE WITH THE PREVIOUS 0.1 VERSION! IF ANYONE ACTUALLY USED MY ENGINE (which I highly doubt), THEN MODIFY YOUR CODE TO WORK WITH THIS VERSION OF THE ENGINE.
+
+REMOVED: 
+-Class color, due to the overhead it generated. 
+-AbstractSprite and its child classes. Generated too much overhead, only the Bitmap16Bit class left, and the sprite positions are now handled by the SpriteLayer. 
+-Per sprite transparency index.
+
+ADDED: 
+-Input support for keyboard and joysicks. 
+-TGA file loader for sprites. 
+-Sound support via SDLMixer. 
+-Pixel precise collision detection. 
+-Preliminary background tester.
+
+FIXED: 
+-Speed issues. Now it's capable of rendering hundreds of sprites without slowdown, due to removing all the overhead and changing the rendering method.
+
+#Experimental builds
+
+##0.9.1
+
+###2016.08.12
+
+REMOVED:
+
+-Rendering to the Bitmap16Bit class. Instead all layers now render to SDL_Texture.
+
+-Background tester, will be replaced with a different one.
+
+REPLACED:
+
+-Instead of the emesx TGA, it now uses the imageformats library.
+
+-SDL_Surface with SDL_Texture as the engine uses its own methods for "blitting".
+
+ADDED:
+
+-Transparency support with 4 pixel simultaneous alpha blending. Rendering speed is hugely improved.
+
+-Bitmap32Bit, which enables support for palette-free graphics.
+
+-Config file support, based on XML.
+
+-Map format, based on XML, uses external binary files for storing map data.
+
+-New custom bitmap file format (XMP - Extendible Bitmap File).
+
+-Support for drawing operations.
+
+-Force feedback support.
+
+-Custom in-engine framework called "Concrete".
+
+-Editor for maps (currently unfinished).
+
+FIXED:
+
+-Controller support.
+
+-The engine now capable of rendering at 60FPS as long as certain things kept with moderation (resolution, number of sprites, etc.).
+
+CURRENTLY BROKEN:
+
+-Collision detection. Will be modified to use bitarrays and test multiple pixels at once (up to 64!), but have to write my own type as D's standard bitarray doesn't support certain things I need (array slicing, non-destructive operations, etc).
+
+-Tilelayer. Needs to be rewritten for the new rendering format (4 pixels at once) and I have to add a standard transparent tile to save CPU time.
+
+###To do list
+
+-Add support for basic sprite editing in the editor.
+
+-Add MMX alpha blending support for legacy CPUs.
+
+-Reduce rendering time by reducing redraw areas.
