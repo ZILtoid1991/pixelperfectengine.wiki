@@ -59,8 +59,25 @@ CURRENTLY BROKEN:
  - Collision detection. Will be modified to use bitarrays and test multiple pixels at once (up to 64!), but have to write my own type as D's standard bitarray doesn't support certain things I need (array slicing, non-destructive operations, etc).
  - Tilelayer. Needs to be rewritten for the new rendering format (4 pixels at once) and I have to add a standard transparent tile to save CPU time.
 
+###2016.12.13
+
+FIXED:
+ - XMP file format support.
+ - There were a minor bug with the sprite rendering engine, now it's fixed.
+ - Tilelayer is has been rewritten, now the rendering code is readable and has 3 different kind of rendering modes to reduce stress on the CPU.
+
+REPLACED:
+ - The Imageformats library was replaced with FreeImage.
+ - Event handling is now done via objects.
+ - Most blitter operations use SSE.
+
+ADDED:
+ - Font support
+ - Stylesheet support for Concrete
+
 ###To do list
 
+ - Remove deprecated functions only introduced for this version.
  - Add support for basic sprite editing in the editor.
- - Add MMX alpha blending support for legacy CPUs.
+ - Add MMX alpha blending and blitter support for legacy CPUs.
  - Reduce rendering time by reducing redraw areas.
