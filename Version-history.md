@@ -75,6 +75,24 @@ ADDED:
  - Font support
  - Stylesheet support for Concrete
 
+###2016.12.31
+
+FIXED:
+ - The new implementation of the TileLayer finally works.
+
+REPLACED:
+ - The map format is currently being rewritten to be similar to XMP.
+ - The Raster's constructor has been replaced, certain functions were integrated.
+
+MOVED:
+ - Coordinates are now in graphics.common
+
+ADDED:
+ - Getting the rendering engine ready for multi-threading via "interlaced rendering"
+
+REMOVED:
+ - ILayer, and a few outdated functions
+
 ###To do list
 
  - Remove deprecated functions only introduced for this version.
