@@ -1,0 +1,11 @@
+# Basics:
+The file begins with an 8 (or 12 byte with 64 bit extension) header, all little endian. The first 4 bytes are general descriptors (bits 0-3: compression algorithm, bit 4: long header, bit 5: long file mode, the rest is reserved for future use, bits 24-31 are user defined). The 4/8 byte integer (signed) is the length of the XML header. After the XML header, there's the data for the tilemaps and other things.
+
+# Supported XML tags and attributes
+<MAP>: Root element of the document.
+* <Metadata>: Stores the data of the creator and/or the creation, non-standardized. By default it's sub-elements are being parsed into an associative array and backwards like this: <Element>Data</Element> <=> metadata[Element] = "Data"
+* <TileLayer>: Stores the data for a TileLayer type Layer.
+** name: Used mainly for identification in editors.
+** tX, tY: Size of the tiles.
+** mX, mY: Size of the map.
+** sX, sY: Ratios for the built-in autoscroll in double.
