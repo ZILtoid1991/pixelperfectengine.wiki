@@ -15,6 +15,9 @@ Stores the data for a TileLayer type Layer.
 * dataLength: The length of a given data block.
 * subtype: Can specify various things (eg. 32 bit mode).
 * priority: Drawing priority on a screen (0 = lowest).
+
+***
+
 ###  \<file\>
 Loads the tiles needed to be displayed from their respective files
 * Source: Relative path from the application file to the XMP file, can also point into archives.
