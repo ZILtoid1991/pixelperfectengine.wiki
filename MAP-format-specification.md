@@ -30,3 +30,25 @@ Loads the tiles needed to be displayed from their respective files
 
 ###  \<Script\>
 Stores a script in a certain language tied to the given layer.
+
+## \<SpriteLayer\>
+Stores data related to SpriteLayers.
+* name: Used mainly for identification in editors.
+* sX, sY: Ratios for the built-in autoscroll in double.
+* subtype: Can specify various things (eg. 32 bit mode).
+* priority: Drawing priority on a screen (0 = lowest).
+
+### \<File\>
+Used mainly by editors, loads objects to represent them in the editing process from file.
+* Source: Relative path from the application file to the XMP file, can also point into archives.
+* <ObjectSource>: Descripts an object that needs to be loaded from the given file. The text descripts the name of the object. It's tag is: source= ID of bitmap in the XMP file.
+
+### \<Object\>
+Descriptor for a visible sprite object or for even a script. Can store further data in XML tags (eg. stats).
+* ID: The type ("class") of the object.
+* num: Gives the SpriteLayer the identification number, which also descripts the priority (lower equals higher).
+* x, y: The coordinate for the handle (Top=left corner).
+* \<Script\>: Stores script data tied to the given object.
+
+### \<Script\>
+Script tied to the layer globally. Can define classes if the scripting language has support for it.
