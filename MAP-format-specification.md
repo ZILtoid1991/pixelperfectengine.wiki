@@ -5,6 +5,11 @@ The file begins with an 8 (or 12 byte with 64 bit extension) header, all little 
 \<MAP\>: Root element of the document.
 ## \<Metadata\>
 Stores the data of the creator and/or the creation, non-standardized. By default it's sub-elements are being parsed into an associative array and backwards like this: `<Element>Data</Element> <=> metadata[Element] = "Data"`
+## \<Script\>
+Stores script related for the whole of the map. All script elements share these common tags:
+* name: Name of the script, if a script named main it's being started automatically.
+* language: The language of the given script, Lua by default.
+* file: If present, then it points to an external file containing the script.
 ## \<TileLayer\>
 Stores the data for a TileLayer type Layer.
 * name: Used mainly for identification in editors.
@@ -18,7 +23,10 @@ Stores the data for a TileLayer type Layer.
 
 ***
 
-###  \<file\>
+###  \<File\>
 Loads the tiles needed to be displayed from their respective files
 * Source: Relative path from the application file to the XMP file, can also point into archives.
-* \<TileSource\>:
+* \<TileSource\>: Subelement of File, contains the name of the tile as text. Attributes are: wCharID= Gives how it's represented on the map; source= the ID of the bitmap in the XMP file.
+
+###  \<Script\>
+Stores a script in a certain language tied to the given layer.
