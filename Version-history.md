@@ -1,27 +1,61 @@
-###ver: 0.1
+### 0.1
 
 Initial version
 
-###ver: 0.9.0
+### 0.9.0
 
 First really useable version
 
 THIS VERSION OF THE ENGINE IS INCOMPATIBLE WITH THE PREVIOUS 0.1 VERSION! IF ANYONE ACTUALLY USED MY ENGINE (which I highly doubt), THEN MODIFY YOUR CODE TO WORK WITH THIS VERSION OF THE ENGINE.
 
 REMOVED: 
- - Class color, due to the overhead it generated. 
- - AbstractSprite and its child classes. Generated too much overhead, only the Bitmap16Bit class left, and the sprite positions are now handled by the SpriteLayer. 
- - Per sprite transparency index.
+ * Class color, due to the overhead it generated. 
+ * AbstractSprite and its child classes. Generated too much overhead, only the Bitmap16Bit class left, and the sprite positions are now handled by the SpriteLayer. 
+ * Per sprite transparency index.
 
 ADDED: 
- - Input support for keyboard and joysicks. 
- - TGA file loader for sprites. 
- - Sound support via SDLMixer. 
- - Pixel precise collision detection. 
- - Preliminary background tester.
+ * Input support for keyboard and joysicks. 
+ * TGA file loader for sprites. 
+ * Sound support via SDLMixer. 
+ * Pixel precise collision detection. 
+ * Preliminary background tester.
 
 FIXED: 
- - Speed issues. Now it's capable of rendering hundreds of sprites without slowdown, due to removing all the overhead and changing the rendering method.
+ * Speed issues. Now it's capable of rendering hundreds of sprites without slowdown, due to removing all the overhead and changing the rendering method.
+
+### 0.9.1-rc1
+
+Even more usable version.
+
+REMOVED:
+
+* Indirect rendering, now it renders directly onto an SDL_Texture.
+* BackgroundTester, will be replaced with a different, integrated system.
+* ILayer interface as it was mostly useless.
+
+REPLACED:
+
+* SDL_Surface with SDL_Texture as the engine uses its own methods for rendering.
+* emesex_tga with Derelict_FI for a wider support of more file formats and direct reading of index values.
+* Collision detection now tests a row at once instead of by each pixel.
+
+ADDED:
+
+* Transparency support with 4 pixel simultaneous alpha blending. Rendering speed is hugely improved.
+* Bitmap32Bit, which enables support for palette-free graphics.
+* Config file support, based on XML. (not up to date with every new engine feature)
+* Map format, based on XML.
+* New custom bitmap file format (XMP - Extendible Bitmap File).
+* Support for drawing operations (blitter, etc, a lot of them via SSE).
+* Force feedback support.
+* Concrete GUI.
+* Editor for maps (currently unfinished, can import for XMP files).
+* Getting the rendering engine ready for multi-threading via "interlaced rendering".
+
+FIXED:
+
+* Controller support.
+* Higher speeds on CPUs with fewer L2 cache.
 
 #Experimental builds
 
