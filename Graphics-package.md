@@ -132,3 +132,45 @@ Currently unimplemented.
 Flips the bitmap around the y axis.
 
 ## class Bitmap32Bit
+
+32 bit non-indexed bitmap. Pixel format: ARGB.
+
+### Constructor (int x, int y)
+
+Creates an empty bitmap at the given size.
+
+### Constructor (ubyte[] p, int x, int y)
+
+Creates a bitmap from the p array.
+
+### ubyte[4] readPixel(int x, int y)
+
+Reads a pixel from the given point. (slow)
+
+### ubyte[] readRow(int row)
+
+Reads an entire row.
+
+### ubyte[] readRowReverse(int row)
+
+Reads an entire row, but counted from the bottom.
+
+### ubyte[] readChunk(int row, int offsetL, int offsetR)
+
+Reads a row, but skips pixels from the sides described by offsetL and offsetR.
+
+### void writePixel(int x, int y, ubyte r, ubyte g, ubyte b, ubyte a)
+
+Writes a pixel at the given point. (Slow)
+
+### ubyte* getPtr()
+
+Gets the pointer of the array for fast access.
+
+### int getX()
+
+Returns the x size of the bitmap.
+
+### int geY()
+
+Returns the y size of the bitmap.
