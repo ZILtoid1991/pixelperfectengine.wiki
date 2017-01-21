@@ -66,3 +66,69 @@ Moves the box's upper left corner to the given coordinate.
 ### void relMove(int x, int y)
 
 Moves the box's upper left corner by the given values.
+
+# bitmap.d
+
+Contains two kinds of bitmaps: 16bit indexed and 32bit non-indexed. On indexed ones, color #0 is treated as transparent by the drawing algorithm, otherwise transparency is done via setting the given color's alpha on the palette to 0.
+
+## class Bitmap16Bit.
+
+16 bit indexed bitmap.
+
+### Constructor (int x, int y)
+
+Creates an empty bitmap at the given size.
+
+### Constructor (ushort[] p, int x, int y)
+
+Creates a bitmap from the array. Throws a BitmapFormatException if the array is shorter than x*y.
+
+### ushort readPixel(int x, int y)
+
+Reads a pixel from the given point (slow).
+
+### ushort[] readRow(int row)
+
+Reads a whole row of pixels from the bitmap.
+
+### ushort[] readRowReverse(int row)
+
+Reads a whole row of pixels from the bitmap, but counted from the bottom.
+
+### ushort[] readChunk(int row, int offsetL, int offsetR)
+
+Reads a row, but skips pixels from the sides described by offsetL and offsetR.
+
+### ushort* getPtr()
+
+Gets the pointer of the array for fast access.
+
+### void writePixel(int x, int y, ushort color)
+
+Writes the color into the bitmap at the given location (x, y). (slow)
+
+### void resize(int x, int y)
+
+Resizes the bitmap. NOTE: This function does not perform scaling, might end up corrupting the data stored by this class.
+
+### void clear()
+
+Clears the content of the bitmap.
+
+### int getX()
+
+Returns the x size of the bitmap.
+
+### int geY()
+
+Returns the y size of the bitmap.
+
+### void swapX()
+
+Currently unimplemented.
+
+### void swapY()
+
+Flips the bitmap around the y axis.
+
+## class Bitmap32Bit
