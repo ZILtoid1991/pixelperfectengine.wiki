@@ -1,6 +1,6 @@
 # Basics:
-The file begins with an 8 (or 12 byte with 64 bit extension) header, all little endian. The first 4 bytes are general descriptors (bits 0-3: compression algorithm, bit 4: long header, bit 5: long file mode, the rest is reserved for future use, bits 24-31 are user defined). The 4/8 byte integer (signed) is the length of the XML header. After the XML header, there's the data for the tilemaps and other things as binary (rawdata).
-**UPDATE:** This will be rejected and will be replaced with an XMLProcessingInstruction, beginning with <?map, and ending with ?>, with the possible use of escape characters to avoid an accidental '?>'. Scripts will be similarly contained within the file (<?python ?>, <?lua ?>, <?lisp ?>, etc.).
+
+What can be stored via XML strings are stored as such, everything else is stored inside XML Processing Instructions. Binary data for the map is stored as <?map {data}?> with character escaping regarding to the ? mark to avoid issues. Scripts are stored similarly to PHP such as <?lua {data}?>, <?python {data}?>, etc.
 
 # Supported XML tags and attributes
 \<MAP\>: Root element of the document.
@@ -11,7 +11,7 @@ Stores the data of the creator and/or the creation, non-standardized. By default
 Stores script related for the whole of the map. All script elements share these common tags:
 * name: Name of the script, if a script named main it's being started automatically.
 * language: The language of the given script, Lua by default.
-* file: If present, then it points to an external file containing the script.
+* file: If present, then it points to an external file containing the script. Otherwise it reads it from a Processing Instruction.
 
 ## \<TileLayer\>
 Stores the data for a TileLayer type Layer.
@@ -19,10 +19,11 @@ Stores the data for a TileLayer type Layer.
 * tX, tY: Size of the tiles.
 * mX, mY: Size of the map.
 * sX, sY: Ratios for the built-in autoscroll in double.
-* dataOffset: The start of the data in the rawdata block.
-* dataLength: The length of a given data block.
 * subtype: Can specify various things (eg. 32 bit mode).
 * priority: Drawing priority on a screen (0 = lowest).
+
+###  \<?map ?>
+Stores binary data for the map. Character replacement used for the question mark, every one is replaced with a '?_' string before writing into the file.
 
 ###  \<File\>
 Loads the tiles needed to be displayed from their respective files
