@@ -82,6 +82,7 @@ ADDED:
 FIXED:
 
 * A rendering bug on TileLayer regarding of the first tile.
+* Better compatibility with Posix systems.
 
 #Experimental builds
 
