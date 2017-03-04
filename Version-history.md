@@ -57,6 +57,32 @@ FIXED:
 * Controller support.
 * Higher speeds on CPUs with fewer L2 cache.
 
+### 0.9.1-rc2
+
+REMOVED:
+
+* Duplicate files.
+* Unused functions in various interfaces.
+
+REPLACED OR CHANGED:
+
+* Rendering is now done via unified functions for better portability and higher performance.
+* Palette is passed as a pointer now instead of an array.
+* Rawdata of maps are embedded as XML Processing Instructions (<?map {place of data}?>)through a string and character escaping question marks to avoid an accidental '?>'.
+
+ADDED:
+
+* keymodignore for keybindings.
+* PopUpElement (not fully implemented and not working!).
+* Configuration profile is updated.
+* Full screen and video mode support (only partly tested).
+* The basis for the support for aspect ratio.
+* LayerRenderingMode for all layers.
+
+FIXED:
+
+* A rendering bug on TileLayer regarding of the first tile.
+
 #Experimental builds
 
 ##0.9.1
