@@ -1,5 +1,6 @@
 # Basics:
 The file begins with an 8 (or 12 byte with 64 bit extension) header, all little endian. The first 4 bytes are general descriptors (bits 0-3: compression algorithm, bit 4: long header, bit 5: long file mode, the rest is reserved for future use, bits 24-31 are user defined). The 4/8 byte integer (signed) is the length of the XML header. After the XML header, there's the data for the tilemaps and other things as binary (rawdata).
+**UPDATE:** This will be rejected and will be replaced with an XMLProcessingInstruction, beginning with <?map, and ending with ?>, with the possible use of escape characters to avoid an accidental '?>'. Scripts will be similarly contained within the file (<?python ?>, <?lua ?>, <?lisp ?>, etc.).
 
 # Supported XML tags and attributes
 \<MAP\>: Root element of the document.
