@@ -84,6 +84,29 @@ FIXED:
 * A rendering bug on TileLayer regarding of the first tile.
 * Better compatibility with Posix systems.
 
+###0.9.1
+
+REMOVED:
+
+* Various writeln()s I left there to debug various subsystems.
+* Various functions of the editor due to reconstruction.
+
+REPLACED OR CHANGED:
+
+* Bitmap16Bit.generateStandardCollisionModel() now returns type AdvancedBitArray.
+* Coordinate.getXSize() and Coordinate.getYSize() are deprecated. They'll remain in the code until 1.0.0, their replacements are Coordinate.width() and Coordinate.height().
+
+ADDED:
+
+* MenuBars.
+* PopUpElements got fully implemented.
+* ElementContainer.getAbsolutePosition(WindowElement sender).
+* Certain functions of ElementContainer got moved to StyleSheetContainer to unify certain fuctions.
+
+FIXED:
+
+* Collision detection. Currently uses a temporary algorithm, which will be replaced with a faster one.
+
 #Experimental builds
 
 ##0.9.1
