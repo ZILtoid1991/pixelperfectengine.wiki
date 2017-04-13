@@ -84,7 +84,7 @@ FIXED:
 * A rendering bug on TileLayer regarding of the first tile.
 * Better compatibility with Posix systems.
 
-###0.9.1
+### 0.9.1
 
 REMOVED:
 
@@ -106,6 +106,18 @@ ADDED:
 FIXED:
 
 * Collision detection. Currently uses a temporary algorithm, which will be replaced with a faster one.
+
+### 0.9.2-rc1:
+
+CHANGED:
+
+* Preview.
+* Rendering type selection is now done via delegates for better readability.
+* Certain rendering functions are now called from inside of other functions to avoid unnecessary callings.
+
+ADDED:
+
+* Preliminary support for non-x86 systems (untested) through conditional compiling.
 
 #Experimental builds
 
