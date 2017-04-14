@@ -119,7 +119,22 @@ ADDED:
 
 * Preliminary support for non-x86 systems (untested) through conditional compiling.
 
-#Experimental builds
+### 0.9.2-rc2:
+
+ADDED:
+
+* Two way dictionaries for translating between string and int data.
+
+CHANGED:
+
+* ConfigurationProfile now uses SDLang instead of XML for better readability.
+* Separate alpha-mask creation was replaced with a fast alternative that uses SSE2.
+
+FIXED:
+
+* Some pretty serious bugs in the SpriteLayer that were left unnoticed due to quick debugging.
+
+# Experimental builds
 
 ##0.9.1
 
